@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ESSARO CLOTHING</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --black: #0A0A0A;
+    --white: #FFFFFF;
+    --red: #CC0000;
+    --dark-red: #8B0000;
+    --card-bg: #141414;
+    --border: #2a2a2a;
+    --text-muted: #888;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 60px;
+    height: 72px;
+    background: rgba(10,10,10,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    transition: all .3s;
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 4px;
+    color: var(--white);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--red); }
+  .nav-links { display: flex; gap: 40px; list-style: none; }
+  .nav-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 500;
+    transition: color .2s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -4px; left: 0;
+    width: 0; height: 1px; background: var(--red);
+    transition: width .3s;
+  }
+  .nav-links a:hover { color: var(--white); }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-cart {
+    background: var(--red); color: var(--white);
+    border: none; cursor: pointer;
+    padding: 10px 20px;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px; font-weight: 600;
+    letter-spacing: 1px;
+    display: flex; align-items: center; gap: 8px;
+    transition: background .2s;
+  }
+  .nav-cart:hover { background: var(--dark-red); }
+  .cart-count {
+    background: var(--white); color: var(--red);
+    border-radius: 50%; width: 18px; height: 18px;
+    font-size: 11px; display: flex; align-items: center; justify-content: center;
+    font-weight: 700;
+  }
+
+  /* ── HERO ── */
+  #home {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    position: relative; overflow: hidden;
+    padding-top: 72px;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, #0a0a0a 0%, #1a0000 50%, #0a0a0a 100%);
+  }
+  .hero-slash {
+    position: absolute;
+    top: -10%; right: 15%;
+    width: 3px; height: 120%;
+    background: linear-gradient(180deg, transparent, var(--red), transparent);
+    transform: rotate(15deg);
+    animation: slashPulse 3s ease-in-out infinite;
+  }
+  .hero-slash-2 {
+    position: absolute;
+    top: -10%; right: 22%;
+    width: 1px; height: 120%;
+    background: linear-gradient(180deg, transparent, rgba(204,0,0,0.3), transparent);
+    transform: rotate(15deg);
+    animation: slashPulse 3s ease-in-out infinite .5s;
+  }
+  @keyframes slashPulse {
+    0%, 100% { opacity: .6; }
+    50% { opacity: 1; }
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    padding: 0 80px;
+    max-width: 900px;
+  }
+  .hero-eyebrow {
+    font-size: 12px; letter-spacing: 6px;
+    color: var(--red); text-transform: uppercase;
+    font-weight: 600; margin-bottom: 20px;
+    opacity: 0; animation: fadeUp .8s .2s forwards;
+  }
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(72px, 10vw, 140px);
+    line-height: .9;
+    margin-bottom: 30px;
+    opacity: 0; animation: fadeUp .8s .4s forwards;
+  }
+  .hero-title .red { color: var(--red); display: block; }
+  .hero-sub {
+    font-size: 15px; line-height: 1.8; color: #aaa;
+    max-width: 440px; margin-bottom: 48px;
+    opacity: 0; animation: fadeUp .8s .6s forwards;
+  }
+  .hero-btns {
+    display: flex; gap: 16px;
+    opacity: 0; animation: fadeUp .8s .8s forwards;
+  }
+  .btn-primary {
+    background: var(--red); color: var(--white);
+    border: none; cursor: pointer;
+    padding: 16px 40px;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase;
+    text-decoration: none;
+    display: inline-block;
+    transition: all .3s;
+    position: relative; overflow: hidden;
+  }
+  .btn-primary::before {
+    content: ''; position: absolute; inset: 0;
+    background: rgba(255,255,255,0.1);
+    transform: translateX(-100%);
+    transition: transform .3s;
+  }
+  .btn-primary:hover::before { transform: translateX(0); }
+  .btn-primary:hover { background: var(--dark-red); transform: translateY(-2px); }
+  .btn-secondary {
+    background: transparent; color: var(--white);
+    border: 1px solid #444; cursor: pointer;
+    padding: 16px 40px;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase;
+    text-decoration: none;
+    display: inline-block;
+    transition: all .3s;
+  }
+  .btn-secondary:hover { border-color: var(--red); color: var(--red); transform: translateY(-2px); }
+
+  .hero-scroll {
+    position: absolute; bottom: 40px; left: 80px;
+    display: flex; align-items: center; gap: 12px;
+    color: var(--text-muted); font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+    opacity: 0; animation: fadeUp .8s 1.2s forwards;
+  }
+  .hero-scroll-line {
+    width: 60px; height: 1px; background: var(--border);
+    position: relative; overflow: hidden;
+  }
+  .hero-scroll-line::after {
+    content: ''; position: absolute;
+    top: 0; left: -100%; width: 100%; height: 100%;
+    background: var(--red);
+    animation: scrollLine 2s ease-in-out infinite;
+  }
+  @keyframes scrollLine { 0% { left: -100%; } 100% { left: 100%; } }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 100px 80px; }
+  .section-label {
+    font-size: 11px; letter-spacing: 5px; color: var(--red);
+    text-transform: uppercase; font-weight: 600; margin-bottom: 16px;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(44px, 6vw, 72px);
+    line-height: 1; margin-bottom: 24px;
+  }
+  .divider {
+    width: 60px; height: 2px; background: var(--red);
+    margin-bottom: 48px;
+  }
+
+  /* ── ABOUT ── */
+  #about {
+    position: relative; overflow: hidden;
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 100px 80px;
+  }
+  .about-bg {
+    position: absolute; inset: 0;
+    background: 
+      radial-gradient(ellipse at 70% 50%, rgba(139,0,0,0.15) 0%, transparent 60%),
+      linear-gradient(180deg, var(--black) 0%, #0d0000 50%, var(--black) 100%);
+  }
+  .about-grid {
+    position: relative; z-index: 2;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center;
+    max-width: 1200px; margin: 0 auto; width: 100%;
+  }
+  .about-visual {
+    position: relative; height: 520px;
+  }
+  .about-frame {
+    position: absolute; inset: 0;
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .about-frame-inner {
+    width: 100%; height: 100%;
+    background: linear-gradient(135deg, #1a0000 0%, #2a0000 50%, #0a0000 100%);
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+  .about-monogram {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 180px;
+    color: rgba(204,0,0,0.08);
+    line-height: 1;
+    animation: breathe 4s ease-in-out infinite;
+    letter-spacing: -5px;
+  }
+  @keyframes breathe {
+    0%, 100% { transform: scale(1); opacity: .6; }
+    50% { transform: scale(1.05); opacity: 1; }
+  }
+  .about-tag {
+    position: absolute; bottom: -1px; left: -1px;
+    background: var(--red); padding: 12px 24px;
+    font-size: 11px; letter-spacing: 3px; text-transform: uppercase; font-weight: 600;
+  }
+  .about-corner {
+    position: absolute; top: 20px; right: 20px;
+    width: 40px; height: 40px;
+    border-top: 2px solid var(--red);
+    border-right: 2px solid var(--red);
+    animation: cornerPulse 2s ease-in-out infinite;
+  }
+  @keyframes cornerPulse { 0%, 100% { opacity: .4; } 50% { opacity: 1; } }
+  .about-text p {
+    color: #bbb; font-size: 15px; line-height: 1.9;
+    margin-bottom: 20px;
+  }
+  .about-stats {
+    display: grid; grid-template-columns: 1fr 1fr 1fr;
+    gap: 24px; margin-top: 40px;
+  }
+  .stat {
+    border-top: 1px solid var(--border); padding-top: 20px;
+  }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 42px; color: var(--red); line-height: 1;
+  }
+  .stat-label {
+    font-size: 11px; color: var(--text-muted);
+    letter-spacing: 2px; text-transform: uppercase; margin-top: 4px;
+  }
+
+  /* ── COLLECTION ── */
+  #collection { background: var(--black); }
+  .filter-bar {
+    display: flex; gap: 12px; margin-bottom: 48px; flex-wrap: wrap;
+  }
+  .filter-btn {
+    background: transparent; color: var(--text-muted);
+    border: 1px solid var(--border); cursor: pointer;
+    padding: 10px 24px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px; font-weight: 600;
+    letter-spacing: 2px; text-transform: uppercase;
+    transition: all .2s;
+  }
+  .filter-btn.active, .filter-btn:hover {
+    background: var(--red); color: var(--white); border-color: var(--red);
+  }
+  .products-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 24px;
+  }
+  .product-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    position: relative; overflow: hidden;
+    cursor: pointer;
+    transition: transform .3s, border-color .3s;
+    animation: cardFadeIn .5s ease forwards;
+    opacity: 0;
+  }
+  .product-card:hover { transform: translateY(-6px); border-color: var(--red); }
+  @keyframes cardFadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .product-img-wrap {
+    position: relative; height: 340px; overflow: hidden;
+    background: #1a1a1a;
+  }
+  .product-img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform .5s;
+  }
+  .product-card:hover .product-img { transform: scale(1.05); }
+  .product-img-placeholder {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 12px;
+    background: linear-gradient(135deg, #1a1a1a, #222);
+  }
+  .product-img-placeholder i { font-size: 48px; color: #333; }
+  .product-img-back {
+    position: absolute; inset: 0;
+    opacity: 0; transition: opacity .4s;
+    background: linear-gradient(135deg, #1a0000, #2a0000);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .product-card:hover .product-img-back { opacity: 1; }
+  .product-img-back i { font-size: 48px; color: rgba(204,0,0,0.4); }
+  .product-badge {
+    position: absolute; top: 16px; left: 16px;
+    background: var(--red); color: var(--white);
+    font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+    font-weight: 700; padding: 5px 10px;
+  }
+  .product-body { padding: 24px; }
+  .product-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px; letter-spacing: 1px; margin-bottom: 6px;
+  }
+  .product-desc { font-size: 13px; color: var(--text-muted); line-height: 1.6; margin-bottom: 16px; }
+  .product-footer { display: flex; align-items: center; justify-content: space-between; }
+  .product-price { font-size: 20px; font-weight: 700; color: var(--white); }
+  .product-price span { font-size: 12px; color: var(--text-muted); font-weight: 400; }
+  .add-to-cart {
+    background: var(--red); color: var(--white);
+    border: none; cursor: pointer;
+    padding: 10px 20px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px; font-weight: 700; letter-spacing: 1px;
+    transition: all .2s;
+  }
+  .add-to-cart:hover { background: var(--dark-red); transform: scale(1.05); }
+
+  /* ── CONTACT ── */
+  #contact { background: #080808; }
+  .contact-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; max-width: 1100px;
+  }
+  .contact-info { }
+  .contact-socials { display: flex; flex-direction: column; gap: 16px; margin-top: 40px; }
+  .social-link {
+    display: flex; align-items: center; gap: 16px;
+    padding: 20px; border: 1px solid var(--border);
+    text-decoration: none; color: var(--white);
+    transition: all .3s;
+  }
+  .social-link:hover { border-color: var(--red); transform: translateX(6px); }
+  .social-icon {
+    width: 48px; height: 48px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+  }
+  .social-link.whatsapp .social-icon { color: #25D366; }
+  .social-link.instagram .social-icon { color: #E4405F; }
+  .social-text .s-label { font-size: 11px; color: var(--text-muted); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 2px; }
+  .social-text .s-handle { font-weight: 600; font-size: 15px; }
+
+  .contact-form { }
+  .form-group { margin-bottom: 20px; }
+  .form-group label {
+    display: block; font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--text-muted); font-weight: 600; margin-bottom: 8px;
+  }
+  .form-group input,
+  .form-group textarea {
+    width: 100%;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    color: var(--white);
+    padding: 14px 16px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: border-color .2s;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus { border-color: var(--red); }
+  .form-group textarea { height: 130px; resize: vertical; }
+  .submit-btn {
+    width: 100%;
+    background: var(--red); color: var(--white);
+    border: none; cursor: pointer;
+    padding: 16px;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase;
+    transition: all .3s;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+  }
+  .submit-btn:hover { background: var(--dark-red); }
+  .submit-btn:disabled { opacity: .6; cursor: not-allowed; }
+  .form-status {
+    margin-top: 12px; padding: 12px 16px;
+    font-size: 13px; display: none;
+    border-left: 3px solid var(--red);
+    background: rgba(204,0,0,.08);
+  }
+
+  /* ── CART DRAWER ── */
+  .cart-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,.7);
+    z-index: 2000; opacity: 0; pointer-events: none;
+    transition: opacity .3s;
+  }
+  .cart-overlay.open { opacity: 1; pointer-events: all; }
+  .cart-drawer {
+    position: fixed; top: 0; right: 0; bottom: 0;
+    width: 420px; background: var(--card-bg);
+    border-left: 1px solid var(--border);
+    z-index: 2001;
+    transform: translateX(100%); transition: transform .3s;
+    display: flex; flex-direction: column;
+  }
+  .cart-overlay.open .cart-drawer { transform: translateX(0); }
+  .cart-header {
+    padding: 24px; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .cart-header h2 { font-family: 'Bebas Neue', sans-serif; font-size: 24px; letter-spacing: 2px; }
+  .cart-close { background: none; border: none; color: var(--white); font-size: 20px; cursor: pointer; }
+  .cart-items { flex: 1; overflow-y: auto; padding: 20px; }
+  .cart-item {
+    display: flex; gap: 16px; padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+    animation: fadeIn .3s ease;
+  }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  .cart-item-img {
+    width: 70px; height: 70px;
+    background: #1a1a1a;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; font-size: 24px; color: #333;
+  }
+  .cart-item-info { flex: 1; }
+  .cart-item-name { font-weight: 600; font-size: 14px; margin-bottom: 4px; }
+  .cart-item-price { color: var(--red); font-size: 14px; font-weight: 700; }
+  .cart-item-size { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+  .cart-item-remove { background: none; border: none; color: var(--text-muted); cursor: pointer; font-size: 16px; align-self: flex-start; }
+  .cart-item-remove:hover { color: var(--red); }
+  .cart-empty { text-align: center; padding: 60px 20px; color: var(--text-muted); }
+  .cart-empty i { font-size: 48px; margin-bottom: 16px; display: block; }
+  .cart-footer {
+    padding: 20px; border-top: 1px solid var(--border);
+  }
+  .cart-total {
+    display: flex; justify-content: space-between;
+    font-size: 16px; font-weight: 700; margin-bottom: 16px;
+  }
+  .cart-total span:last-child { color: var(--red); font-size: 20px; }
+
+  /* ── CHECKOUT MODAL ── */
+  .modal-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,.85);
+    z-index: 3000; display: none; align-items: center; justify-content: center;
+    padding: 20px;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--card-bg); border: 1px solid var(--border);
+    width: 100%; max-width: 600px; max-height: 90vh;
+    overflow-y: auto;
+    animation: modalIn .3s ease;
+  }
+  @keyframes modalIn {
+    from { opacity: 0; transform: scale(.95) translateY(20px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  .modal-header {
+    padding: 24px 28px; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    position: sticky; top: 0; background: var(--card-bg); z-index: 1;
+  }
+  .modal-header h2 { font-family: 'Bebas Neue', sans-serif; font-size: 24px; letter-spacing: 2px; }
+  .modal-close { background: none; border: none; color: var(--white); font-size: 20px; cursor: pointer; }
+  .modal-body { padding: 28px; }
+  .modal-section-title {
+    font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--red); font-weight: 600; margin-bottom: 16px;
+    padding-bottom: 8px; border-bottom: 1px solid var(--border);
+  }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .payment-methods {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 12px; margin-bottom: 24px;
+  }
+  .payment-method {
+    border: 1px solid var(--border); padding: 14px 10px;
+    cursor: pointer; text-align: center; transition: all .2s;
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+  }
+  .payment-method:hover, .payment-method.selected {
+    border-color: var(--red); background: rgba(204,0,0,.06);
+  }
+  .payment-method i { font-size: 22px; color: var(--text-muted); }
+  .payment-method.selected i { color: var(--red); }
+  .payment-method span { font-size: 11px; color: var(--text-muted); font-weight: 600; letter-spacing: 1px; }
+  .order-summary {
+    background: #0d0d0d; border: 1px solid var(--border);
+    padding: 20px; margin-bottom: 24px;
+  }
+  .order-line {
+    display: flex; justify-content: space-between;
+    font-size: 13px; padding: 6px 0; color: #aaa;
+  }
+  .order-line.total {
+    border-top: 1px solid var(--border); margin-top: 8px; padding-top: 12px;
+    color: var(--white); font-weight: 700; font-size: 16px;
+  }
+  .order-line.total span:last-child { color: var(--red); }
+  .place-order-btn {
+    width: 100%; background: var(--red); color: var(--white);
+    border: none; cursor: pointer; padding: 18px;
+    font-family: 'Inter', sans-serif; font-size: 14px;
+    font-weight: 700; letter-spacing: 3px; text-transform: uppercase;
+    transition: all .3s; display: flex; align-items: center; justify-content: center; gap: 10px;
+  }
+  .place-order-btn:hover { background: var(--dark-red); }
+
+  /* ── SIZE SELECTOR MODAL ── */
+  .size-modal .modal { max-width: 420px; }
+  .size-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 10px; margin-bottom: 20px;
+  }
+  .size-btn {
+    border: 1px solid var(--border); background: transparent; color: var(--white);
+    padding: 14px; cursor: pointer; font-family: 'Inter', sans-serif;
+    font-weight: 600; font-size: 13px; letter-spacing: 1px;
+    transition: all .2s;
+  }
+  .size-btn:hover, .size-btn.selected { border-color: var(--red); background: rgba(204,0,0,.1); color: var(--red); }
+
+  /* ── SUCCESS ── */
+  .success-modal .modal { max-width: 460px; text-align: center; }
+  .success-icon {
+    width: 80px; height: 80px; border-radius: 50%;
+    background: rgba(0,200,0,.1); border: 2px solid #0c0;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 20px; font-size: 36px; color: #0c0;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #060606;
+    border-top: 1px solid var(--border);
+    padding: 60px 80px 32px;
+  }
+  .footer-grid {
+    display: grid; grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 60px; margin-bottom: 48px;
+  }
+  .footer-brand .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px; letter-spacing: 4px; margin-bottom: 16px;
+    color: var(--white);
+  }
+  .footer-brand .logo span { color: var(--red); }
+  .footer-brand p { color: var(--text-muted); font-size: 13px; line-height: 1.8; max-width: 260px; }
+  .footer-col h4 { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--red); font-weight: 700; margin-bottom: 20px; }
+  .footer-col a { display: block; color: var(--text-muted); text-decoration: none; font-size: 13px; margin-bottom: 10px; transition: color .2s; }
+  .footer-col a:hover { color: var(--white); }
+  .footer-bottom {
+    border-top: 1px solid var(--border); padding-top: 24px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 12px; color: var(--text-muted);
+  }
+  .footer-bottom span { color: var(--red); }
+
+  /* ── TOAST ── */
+  .toast {
+    position: fixed; bottom: 30px; right: 30px; z-index: 9999;
+    background: var(--card-bg); border: 1px solid var(--red);
+    padding: 16px 24px;
+    display: flex; align-items: center; gap: 12px;
+    transform: translateY(100px); opacity: 0;
+    transition: all .3s;
+    pointer-events: none;
+    max-width: 320px;
+  }
+  .toast.show { transform: translateY(0); opacity: 1; }
+  .toast i { color: var(--red); font-size: 18px; }
+  .toast-msg { font-size: 13px; font-weight: 500; }
+
+  /* ── SCROLL ANIMATIONS ── */
+  .reveal {
+    opacity: 0; transform: translateY(40px);
+    transition: opacity .7s ease, transform .7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 0 24px; }
+    .nav-links { display: none; }
+    section, footer { padding: 70px 24px; }
+    #home, #about { padding: 70px 24px; }
+    .hero-content { padding: 0 24px; }
+    .hero-scroll { left: 24px; }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+    .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+    .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+    .form-row { grid-template-columns: 1fr; }
+    .payment-methods { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#home" class="nav-logo">ES<span>S</span>ARO</a>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#collection">Collection</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-cart" onclick="toggleCart()">
+    <i class="fas fa-shopping-bag"></i> Cart
+    <span class="cart-count" id="cartCount">0</span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-slash"></div>
+  <div class="hero-slash-2"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Premium Streetwear — Est. 2024</p>
+    <h1 class="hero-title">
+      WEAR YOUR<br>
+      <span class="red">EDGE.</span>
+    </h1>
+    <p class="hero-sub">
+      ESSARO is built for those who move differently. 
+      Every piece is cut with intention, sewn with precision, 
+      and designed to outlast the trends chasing you.
+    </p>
+    <div class="hero-btns">
+      <a href="#collection" class="btn-primary">Shop Now</a>
+      <a href="#about" class="btn-secondary">Our Story</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="hero-scroll-line"></div>
+    Scroll to explore
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-bg"></div>
+  <div class="about-grid">
+    <div class="about-visual reveal">
+      <div class="about-frame">
+        <div class="about-frame-inner">
+          <div class="about-monogram">E</div>
+          <div class="about-corner"></div>
+          <div class="about-tag">Since 2024</div>
+        </div>
+      </div>
+    </div>
+    <div class="about-text reveal">
+      <p class="section-label">Our Story</p>
+      <h2 class="section-title">Born from<br>The Streets.</h2>
+      <div class="divider"></div>
+      <p>
+        ESSARO Clothing was born from a simple belief: that what you wear should 
+        speak before you do. We design apparel for individuals who refuse to blend 
+        in — people who carry their confidence in every stitch.
+      </p>
+      <p>
+        Every collection is a deliberate study in contrast — sharp lines against 
+        soft silhouettes, bold statements kept minimal. We source premium fabrics 
+        and put each design through a rigorous process before it ever reaches your hands.
+      </p>
+      <p>
+        ESSARO is not a trend. It's a standard.
+      </p>
+      <div class="about-stats">
+        <div class="stat">
+          <div class="stat-num">100+</div>
+          <div class="stat-label">Designs</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">5K+</div>
+          <div class="stat-label">Orders</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">100%</div>
+          <div class="stat-label">Premium</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COLLECTION -->
+<section id="collection">
+  <p class="section-label reveal">Shop</p>
+  <h2 class="section-title reveal">The Collection.</h2>
+  <div class="divider reveal"></div>
+  <div class="filter-bar reveal">
+    <button class="filter-btn active" onclick="filterProducts('all', this)">All</button>
+    <button class="filter-btn" onclick="filterProducts('tshirt', this)">T-Shirts</button>
+    <button class="filter-btn" onclick="filterProducts('oversized', this)">Oversized</button>
+    <button class="filter-btn" onclick="filterProducts('graphic', this)">Graphic</button>
+  </div>
+  <div class="products-grid" id="productsGrid"></div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <p class="section-label reveal">Get In Touch</p>
+  <h2 class="section-title reveal">Contact Us.</h2>
+  <div class="divider reveal"></div>
+  <div class="contact-grid">
+    <div class="contact-info reveal">
+      <p style="color:#bbb; line-height:1.8; margin-bottom:32px;">
+        Have a question about sizing, orders, or a custom piece? 
+        Reach out — we typically respond within 24 hours. 
+        You can also find us on social media for the latest drops and updates.
+      </p>
+      <div class="contact-socials">
+        <a href="https://wa.me/yourwhatsappnumber" target="_blank" class="social-link whatsapp">
+          <div class="social-icon"><i class="fab fa-whatsapp"></i></div>
+          <div class="social-text">
+            <div class="s-label">WhatsApp Us</div>
+            <div class="s-handle">+94 XX XXX XXXX</div>
+          </div>
+          <i class="fas fa-arrow-right" style="margin-left:auto; color:#444; font-size:14px;"></i>
+        </a>
+        <a href="https://instagram.com/essaroapparels" target="_blank" class="social-link instagram">
+          <div class="social-icon"><i class="fab fa-instagram"></i></div>
+          <div class="social-text">
+            <div class="s-label">Follow Us</div>
+            <div class="s-handle">@essaroapparels</div>
+          </div>
+          <i class="fas fa-arrow-right" style="margin-left:auto; color:#444; font-size:14px;"></i>
+        </a>
+      </div>
+      <div style="margin-top:32px; padding:20px; border:1px solid var(--border);">
+        <div style="font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--text-muted); margin-bottom:8px;">Email</div>
+        <div style="font-weight:600; color:var(--red);">essaroapparels@gmail.com</div>
+      </div>
+    </div>
+    <div class="contact-form reveal">
+      <h3 style="font-family:'Bebas Neue',sans-serif; font-size:22px; letter-spacing:2px; margin-bottom:24px; color:var(--text-muted);">Send a Message</h3>
+      <div class="form-group">
+        <label>Your Name</label>
+        <input type="text" id="cName" placeholder="John Doe">
+      </div>
+      <div class="form-group">
+        <label>Contact Number</label>
+        <input type="tel" id="cPhone" placeholder="+94 XX XXX XXXX">
+      </div>
+      <div class="form-group">
+        <label>Your Email</label>
+        <input type="email" id="cEmail" placeholder="you@email.com">
+      </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea id="cMsg" placeholder="Tell us what you need..."></textarea>
+      </div>
+      <button class="submit-btn" id="contactSubmitBtn" onclick="sendContactMsg()">
+        <i class="fas fa-paper-plane"></i> Send Message
+      </button>
+      <div class="form-status" id="formStatus"></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo">ES<span>S</span>ARO</div>
+      <p>Premium streetwear crafted for those who wear their edge. Every piece is a statement. Every stitch is intentional.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Navigate</h4>
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#collection">Collection</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h4>Follow</h4>
+      <a href="#"><i class="fab fa-instagram" style="margin-right:8px"></i>Instagram</a>
+      <a href="#"><i class="fab fa-whatsapp" style="margin-right:8px"></i>WhatsApp</a>
+      <a href="mailto:essaroapparels@gmail.com"><i class="fas fa-envelope" style="margin-right:8px"></i>Email Us</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2024 <span>ESSARO CLOTHING</span>. All rights reserved.</div>
+    <div>Designed with passion. Built to last.</div>
+  </div>
+</footer>
+
+<!-- CART DRAWER -->
+<div class="cart-overlay" id="cartOverlay" onclick="handleCartOverlayClick(event)">
+  <div class="cart-drawer">
+    <div class="cart-header">
+      <h2>YOUR BAG</h2>
+      <button class="cart-close" onclick="toggleCart()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <div class="cart-empty"><i class="fas fa-shopping-bag"></i><p>Your bag is empty</p></div>
+    </div>
+    <div class="cart-footer" id="cartFooter" style="display:none">
+      <div class="cart-total">
+        <span>Total</span>
+        <span id="cartTotalAmt">$0.00</span>
+      </div>
+      <button class="btn-primary" style="width:100%; text-align:center; display:block; border:none; cursor:pointer;" onclick="openCheckout()">
+        Proceed to Checkout
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- SIZE MODAL -->
+<div class="modal-overlay size-modal" id="sizeModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>SELECT SIZE</h2>
+      <button class="modal-close" onclick="closeSizeModal()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body">
+      <p style="color:var(--text-muted); font-size:13px; margin-bottom:20px;" id="sizeProductName"></p>
+      <div class="size-grid" id="sizeGrid">
+        <button class="size-btn" onclick="selectSize(this)">XS</button>
+        <button class="size-btn" onclick="selectSize(this)">S</button>
+        <button class="size-btn" onclick="selectSize(this)">M</button>
+        <button class="size-btn" onclick="selectSize(this)">L</button>
+        <button class="size-btn" onclick="selectSize(this)">XL</button>
+        <button class="size-btn" onclick="selectSize(this)">XXL</button>
+        <button class="size-btn" onclick="selectSize(this)">3XL</button>
+        <button class="size-btn" onclick="selectSize(this)">4XL</button>
+      </div>
+      <button class="btn-primary" style="width:100%; border:none; cursor:pointer; display:block;" onclick="confirmSize()">
+        Add to Bag
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal-overlay" id="checkoutModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>CHECKOUT</h2>
+      <button class="modal-close" onclick="closeCheckout()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body">
+      <!-- Order Summary -->
+      <p class="modal-section-title">Order Summary</p>
+      <div class="order-summary" id="checkoutSummary"></div>
+
+      <!-- Customer Info -->
+      <p class="modal-section-title">Delivery Details</p>
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" id="oName" placeholder="John Doe">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="oEmail" placeholder="you@email.com">
+        </div>
+        <div class="form-group">
+          <label>Phone</label>
+          <input type="tel" id="oPhone" placeholder="+94 XX XXX XXXX">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Delivery Address</label>
+        <input type="text" id="oAddress" placeholder="Street, City, Country">
+      </div>
+
+      <!-- Payment -->
+      <p class="modal-section-title" style="margin-top:24px;">Payment Method</p>
+      <div class="payment-methods" id="paymentMethods">
+        <div class="payment-method selected" onclick="selectPayment(this, 'card')">
+          <i class="fas fa-credit-card"></i>
+          <span>Card</span>
+        </div>
+        <div class="payment-method" onclick="selectPayment(this, 'paypal')">
+          <i class="fab fa-paypal"></i>
+          <span>PayPal</span>
+        </div>
+        <div class="payment-method" onclick="selectPayment(this, 'binance')">
+          <i class="fas fa-coins"></i>
+          <span>Binance</span>
+        </div>
+        <div class="payment-method" onclick="selectPayment(this, 'bank')">
+          <i class="fas fa-university"></i>
+          <span>Bank Transfer</span>
+        </div>
+        <div class="payment-method" onclick="selectPayment(this, 'cod')">
+          <i class="fas fa-money-bill-wave"></i>
+          <span>Cash on Delivery</span>
+        </div>
+        <div class="payment-method" onclick="selectPayment(this, 'crypto')">
+          <i class="fab fa-bitcoin"></i>
+          <span>Crypto</span>
+        </div>
+      </div>
+
+      <!-- Card Fields -->
+      <div id="cardFields">
+        <div class="form-group">
+          <label>Card Number</label>
+          <input type="text" id="cardNum" placeholder="1234 5678 9012 3456" maxlength="19" oninput="formatCard(this)">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Expiry (MM/YY)</label>
+            <input type="text" id="cardExp" placeholder="MM/YY" maxlength="5">
+          </div>
+          <div class="form-group">
+            <label>CVV</label>
+            <input type="text" id="cardCvv" placeholder="XXX" maxlength="4">
+          </div>
+        </div>
+      </div>
+
+      <button class="place-order-btn" id="placeOrderBtn" onclick="placeOrder()">
+        <i class="fas fa-lock"></i> Place Secure Order
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- SUCCESS MODAL -->
+<div class="modal-overlay success-modal" id="successModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>ORDER CONFIRMED</h2>
+      <button class="modal-close" onclick="closeSuccess()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body" style="text-align:center; padding:40px 28px;">
+      <div class="success-icon"><i class="fas fa-check"></i></div>
+      <h3 style="font-family:'Bebas Neue',sans-serif; font-size:28px; letter-spacing:2px; margin-bottom:12px;">
+        Thank You for Your Order!
+      </h3>
+      <p style="color:#aaa; line-height:1.8; margin-bottom:16px;" id="successMsg"></p>
+      <div id="successOrderId" style="background:#0d0d0d; border:1px solid var(--border); padding:16px; margin-bottom:24px; font-family:'Bebas Neue',sans-serif; letter-spacing:2px; font-size:18px; color:var(--red);"></div>
+      <button class="btn-primary" style="border:none; cursor:pointer;" onclick="closeSuccess()">Continue Shopping</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <i class="fas fa-check-circle"></i>
+  <span class="toast-msg" id="toastMsg"></span>
+</div>
+
+<script>
+// ── PRODUCT DATA ──
+const products = [
+  {
+    id: 1, name: "ESSARO SIGNATURE TEE", category: "tshirt", badge: "BESTSELLER",
+    price: 29.99, desc: "Ultra-soft 100% cotton, pre-shrunk. The original ESSARO signature graphic with embossed detail on the chest.",
+    color: "#1a0000"
+  },
+  {
+    id: 2, name: "VOID GRAPHIC TEE", category: "graphic", badge: "NEW",
+    price: 34.99, desc: "Heavy 220gsm fabric with a distressed void print. Bold. Unapologetic. Built to turn heads.",
+    color: "#0a0a1a"
+  },
+  {
+    id: 3, name: "ESSARO OVERSIZED DROP", category: "oversized", badge: "HOT",
+    price: 39.99, desc: "Dropped shoulders, extended hem, raw-edge detailing. The oversized silhouette redefined.",
+    color: "#001a0a"
+  },
+  {
+    id: 4, name: "BLACKOUT ESSENTIAL TEE", category: "tshirt",
+    price: 24.99, desc: "Minimalist all-black with a tonal ESSARO chest logo. Your everyday essential, elevated.",
+    color: "#0d0d0d"
+  },
+  {
+    id: 5, name: "RED LINE GRAPHIC TEE", category: "graphic", badge: "LIMITED",
+    price: 44.99, desc: "Limited release. A single bold red slash across a stark white tee. Exclusivity in every thread.",
+    color: "#1a0000"
+  },
+  {
+    id: 6, name: "URBAN OVERSIZED HOODIE", category: "oversized",
+    price: 59.99, desc: "Heavyweight 320gsm fleece, kangaroo pocket, boxy cut. Street authority in your wardrobe.",
+    color: "#111111"
+  }
+];
+
+let cart = [];
+let currentProduct = null;
+let selectedSize = null;
+let selectedPayment = 'card';
+let orders = JSON.parse(localStorage.getItem('essaro_orders') || '[]');
+
+// ── RENDER PRODUCTS ──
+function renderProducts(filter = 'all') {
+  const grid = document.getElementById('productsGrid');
+  const filtered = filter === 'all' ? products : products.filter(p => p.category === filter);
+  grid.innerHTML = '';
+  filtered.forEach((p, i) => {
+    const delay = i * 0.1;
+    grid.innerHTML += `
+      <div class="product-card" style="animation-delay:${delay}s" data-category="${p.category}">
+        <div class="product-img-wrap">
+          <div class="product-img-placeholder" style="background:linear-gradient(135deg,${p.color},#111)">
+            <i class="fas fa-tshirt" style="font-size:64px; color:rgba(255,255,255,0.07)"></i>
+            <span style="font-family:'Bebas Neue',sans-serif; font-size:13px; letter-spacing:3px; color:rgba(255,255,255,0.15)">FRONT</span>
+          </div>
+          <div class="product-img-back">
+            <div style="text-align:center">
+              <i class="fas fa-tshirt" style="font-size:64px; color:rgba(204,0,0,0.25)"></i>
+              <div style="font-family:'Bebas Neue',sans-serif; font-size:13px; letter-spacing:3px; color:rgba(204,0,0,0.4); margin-top:8px">BACK</div>
+            </div>
+          </div>
+          ${p.badge ? `<div class="product-badge">${p.badge}</div>` : ''}
+        </div>
+        <div class="product-body">
+          <div class="product-name">${p.name}</div>
+          <div class="product-desc">${p.desc}</div>
+          <div class="product-footer">
+            <div class="product-price">$${p.price.toFixed(2)} <span>USD</span></div>
+            <button class="add-to-cart" onclick="openSizeModal(${p.id})">
+              <i class="fas fa-plus" style="margin-right:6px"></i>Add
+            </button>
+          </div>
+        </div>
+      </div>
+    `;
+  });
+}
+
+function filterProducts(cat, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderProducts(cat);
+}
+
+// ── SIZE MODAL ──
+function openSizeModal(productId) {
+  currentProduct = products.find(p => p.id === productId);
+  selectedSize = null;
+  document.getElementById('sizeProductName').textContent = currentProduct.name + ' — Select your size';
+  document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('selected'));
+  document.getElementById('sizeModal').classList.add('open');
+}
+function closeSizeModal() { document.getElementById('sizeModal').classList.remove('open'); }
+function selectSize(btn) {
+  document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  selectedSize = btn.textContent;
+}
+function confirmSize() {
+  if (!selectedSize) { showToast('Please select a size!', true); return; }
+  addToCart(currentProduct, selectedSize);
+  closeSizeModal();
+}
+
+// ── CART ──
+function addToCart(product, size) {
+  const existing = cart.find(i => i.id === product.id && i.size === size);
+  if (existing) { existing.qty++; }
+  else { cart.push({ ...product, size, qty: 1 }); }
+  updateCartUI();
+  showToast(`${product.name} (${size}) added to bag!`);
+  toggleCart();
+}
+function removeFromCart(idx) {
+  cart.splice(idx, 1);
+  updateCartUI();
+}
+function updateCartUI() {
+  const count = cart.reduce((s, i) => s + i.qty, 0);
+  document.getElementById('cartCount').textContent = count;
+  const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+  document.getElementById('cartTotalAmt').textContent = `$${total.toFixed(2)}`;
+  const itemsEl = document.getElementById('cartItems');
+  const footer = document.getElementById('cartFooter');
+  if (cart.length === 0) {
+    itemsEl.innerHTML = '<div class="cart-empty"><i class="fas fa-shopping-bag"></i><p>Your bag is empty</p></div>';
+    footer.style.display = 'none';
+  } else {
+    footer.style.display = 'block';
+    itemsEl.innerHTML = cart.map((item, i) => `
+      <div class="cart-item">
+        <div class="cart-item-img"><i class="fas fa-tshirt"></i></div>
+        <div class="cart-item-info">
+          <div class="cart-item-name">${item.name}</div>
+          <div class="cart-item-size">Size: ${item.size} | Qty: ${item.qty}</div>
+          <div class="cart-item-price">$${(item.price * item.qty).toFixed(2)}</div>
+        </div>
+        <button class="cart-item-remove" onclick="removeFromCart(${i})"><i class="fas fa-trash-alt"></i></button>
+      </div>
+    `).join('');
+  }
+}
+function toggleCart() {
+  document.getElementById('cartOverlay').classList.toggle('open');
+}
+function handleCartOverlayClick(e) {
+  if (e.target === document.getElementById('cartOverlay')) toggleCart();
+}
+
+// ── CHECKOUT ──
+function openCheckout() {
+  if (cart.length === 0) return;
+  toggleCart();
+  const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+  const shipping = 5.99;
+  const summary = document.getElementById('checkoutSummary');
+  summary.innerHTML = cart.map(i =>
+    `<div class="order-line"><span>${i.name} (${i.size}) x${i.qty}</span><span>$${(i.price*i.qty).toFixed(2)}</span></div>`
+  ).join('') + `
+    <div class="order-line"><span>Shipping</span><span>$${shipping.toFixed(2)}</span></div>
+    <div class="order-line total"><span>Total</span><span>$${(total+shipping).toFixed(2)}</span></div>
+  `;
+  document.getElementById('checkoutModal').classList.add('open');
+}
+function closeCheckout() { document.getElementById('checkoutModal').classList.remove('open'); }
+
+function selectPayment(el, method) {
+  selectedPayment = method;
+  document.querySelectorAll('.payment-method').forEach(m => m.classList.remove('selected'));
+  el.classList.add('selected');
+  document.getElementById('cardFields').style.display = method === 'card' ? 'block' : 'none';
+}
+
+function formatCard(el) {
+  let v = el.value.replace(/\D/g,'').substring(0,16);
+  el.value = v.replace(/(.{4})/g,'$1 ').trim();
+}
+
+function placeOrder() {
+  const name = document.getElementById('oName').value.trim();
+  const email = document.getElementById('oEmail').value.trim();
+  const phone = document.getElementById('oPhone').value.trim();
+  const address = document.getElementById('oAddress').value.trim();
+  if (!name || !email || !phone || !address) {
+    showToast('Please fill in all delivery details!', true); return;
+  }
+  const btn = document.getElementById('placeOrderBtn');
+  btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+  btn.disabled = true;
+  setTimeout(() => {
+    const orderId = 'ESS-' + Date.now();
+    const total = cart.reduce((s, i) => s + i.price * i.qty, 0) + 5.99;
+    const order = {
+      id: orderId,
+      date: new Date().toISOString(),
+      customer: { name, email, phone, address },
+      items: [...cart],
+      total,
+      payment: selectedPayment,
+      status: 'confirmed'
+    };
+    orders.push(order);
+    localStorage.setItem('essaro_orders', JSON.stringify(orders));
+    closeCheckout();
+    document.getElementById('successMsg').textContent =
+      `Your order has been placed successfully, ${name}! A confirmation will be sent to ${email}. Our team will process your order within 1-2 business days.`;
+    document.getElementById('successOrderId').textContent = `Order ID: ${orderId}`;
+    document.getElementById('successModal').classList.add('open');
+    cart = [];
+    updateCartUI();
+    btn.innerHTML = '<i class="fas fa-lock"></i> Place Secure Order';
+    btn.disabled = false;
+  }, 1800);
+}
+
+function closeSuccess() { document.getElementById('successModal').classList.remove('open'); }
+
+// ── CONTACT FORM ──
+function sendContactMsg() {
+  const name = document.getElementById('cName').value.trim();
+  const phone = document.getElementById('cPhone').value.trim();
+  const email = document.getElementById('cEmail').value.trim();
+  const msg = document.getElementById('cMsg').value.trim();
+  if (!name || !phone || !email || !msg) {
+    showToast('Please fill in all fields!', true); return;
+  }
+  const btn = document.getElementById('contactSubmitBtn');
+  btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+  btn.disabled = true;
+
+  // Using Formspree or mailto fallback
+  const mailtoLink = `mailto:essaroapparels@gmail.com?subject=Contact from ${encodeURIComponent(name)}&body=Name: ${encodeURIComponent(name)}%0APhone: ${encodeURIComponent(phone)}%0AEmail: ${encodeURIComponent(email)}%0A%0AMessage:%0A${encodeURIComponent(msg)}`;
+
+  setTimeout(() => {
+    window.location.href = mailtoLink;
+    const status = document.getElementById('formStatus');
+    status.style.display = 'block';
+    status.innerHTML = '<i class="fas fa-check-circle" style="color:var(--red);margin-right:8px"></i> Message ready to send! Your email client will open shortly.';
+    btn.innerHTML = '<i class="fas fa-paper-plane"></i> Send Message';
+    btn.disabled = false;
+    document.getElementById('cName').value = '';
+    document.getElementById('cPhone').value = '';
+    document.getElementById('cEmail').value = '';
+    document.getElementById('cMsg').value = '';
+  }, 800);
+}
+
+// ── TOAST ──
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  document.getElementById('toastMsg').textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// ── SCROLL REVEAL ──
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.15 });
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+// ── INIT ──
+renderProducts();
+document.getElementById('cardFields').style.display = 'block';
+</script>
+</body>
+</html>
